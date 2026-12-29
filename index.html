@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bid &amp; Bowl: demo and playable game</title>
+<meta name="description" content="A cricket game in two halves: buy your team in a live auction, then captain it ball by ball. Watch the demo or play it in your browser.">
+<meta name="theme-color" content="#0c1719">
+<meta property="og:title" content="Bid &amp; Bowl">
+<meta property="og:description" content="Win the auction, then win the match. Watch the demo or play it now.">
+<meta property="og:image" content="https://ubedzz49.github.io/bidbowl-demo/cover.jpg">
+<link rel="icon" type="image/svg+xml" href="logo.svg">
+<style>
+@font-face{font-family:Archivo;src:url(archivo.woff2) format("woff2");font-weight:100 900;font-stretch:62% 125%;font-display:swap}
+:root{--night:#0c1719;--cream:#fbf3e0;--soft:#d3d2c4;--brass:#f0b745;--edge:rgb(255 240 205/.16);--panel:linear-gradient(180deg,rgb(35 54 58/.94),rgb(20 34 38/.95));--gold:linear-gradient(180deg,#ffdf8e,#f0b745 46%,#d2912a);--lift:inset 0 1px 0 rgb(255 255 255/.1),0 2px 4px rgb(0 0 0/.4),0 24px 56px -14px rgb(0 0 0/.75)}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+body{margin:0;font:500 17px/1.55 Archivo,system-ui,sans-serif;color:var(--cream);background:var(--night)}
+.wrap{max-width:1160px;margin:0 auto;padding:0 20px}
+h1,h2{font-weight:900;font-stretch:125%;line-height:1.05;margin:0;text-wrap:balance}
+h1{font-size:clamp(40px,6.4vw,76px)}h1 em{font-style:normal;color:var(--brass)}
+h2{font-size:clamp(28px,3.8vw,44px)}h3{font-size:20px;font-weight:850;margin:0}
+p{margin:0}a{color:inherit}
+:focus-visible{outline:3px solid #4c9bd6;outline-offset:3px;border-radius:8px}
+nav{position:sticky;top:0;z-index:5;background:#0c1719;border-bottom:1px solid var(--edge)}
+nav .wrap{display:flex;align-items:center;gap:22px;height:64px}
+nav img{width:36px;height:36px}
+nav .name{font-weight:900;font-stretch:125%;font-size:19px;text-decoration:none;margin-right:auto;display:flex;align-items:center;gap:10px;white-space:nowrap}
+nav a.l{text-decoration:none;font-weight:700;font-size:15px}nav a.l:hover{color:var(--brass)}
+.btn{display:inline-block;padding:14px 26px;border-radius:14px;box-shadow:inset 0 1px 0 rgb(255 255 255/.7),0 12px 26px -8px rgb(232 174 60/.45);background:var(--gold);color:#2a1a02;font-weight:850;font-size:18px;text-decoration:none;transition:transform .1s}
+.btn:hover{filter:brightness(1.06)}.btn:active{transform:translateY(2px)}
+.btn.plain{background:var(--panel);color:var(--cream);box-shadow:var(--lift),0 0 0 1px var(--edge)}nav .btn{padding:8px 18px;font-size:15px;border-radius:11px;box-shadow:none}
+.hero{background:linear-gradient(180deg,rgb(12 23 25/.55),rgb(12 23 25/.35) 45%,#0c1719),url(stadium.webp) center 40%/cover;padding:72px 0 80px}
+.hero-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:44px;align-items:center}
+.hero p{font-size:20px;max-width:34ch;margin:20px 0 28px}
+.row{display:flex;flex-wrap:wrap;gap:14px}
+video{display:block;width:100%;aspect-ratio:16/9;background:#000}
+.screen{border:1px solid var(--edge);border-radius:18px;overflow:hidden;background:#000;box-shadow:var(--lift)}
+.cap{font-size:15px;margin-top:20px}
+section{padding:68px 0}.lead{font-size:18px;max-width:62ch;margin-top:14px}
+.chapters{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:26px;margin-top:34px}
+.chap{background:var(--panel);border:1px solid var(--edge);border-radius:18px;overflow:hidden;box-shadow:var(--lift)}
+.chap div{padding:18px 22px 22px}.chap p{color:var(--soft);margin-top:6px}
+.chap .top{padding:0;display:flex;justify-content:space-between;gap:12px;align-items:baseline}.chap time{font-weight:750;font-size:15px;white-space:nowrap}
+.pitch{background:linear-gradient(180deg,#14523c,#0e3428)}
+.how{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 44px;margin-top:30px}
+.how p{margin-top:4px}
+table{width:100%;border-collapse:collapse;margin-top:28px;font-size:16px;font-variant-numeric:tabular-nums}
+th,td{text-align:left;padding:13px 16px 13px 0;border-bottom:1px solid var(--edge);vertical-align:top}th{color:var(--brass);font-weight:800}
+.scroll{overflow-x:auto}td:first-child{font-weight:800;white-space:nowrap}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:44px}
+ul{margin:18px 0 0;padding-left:20px}li{margin:8px 0}
+footer{padding:36px 0 48px;font-size:15px;color:var(--soft);border-top:1px solid var(--edge)}footer p+p{margin-top:10px}
+@media(max-width:860px){table{min-width:660px}.hero-grid,.chapters,.how,.two{grid-template-columns:minmax(0,1fr)}nav a.l{display:none}.hero{padding:36px 0 48px}section{padding:52px 0}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn{transition:none}}
+</style>
+</head>
+<body>
+<nav><div class="wrap">
+  <a class="name" href="#top"><img src="logo.svg" alt="">Bid &amp; Bowl</a>
+  <a class="l" href="#demo">Chapters</a><a class="l" href="#how">How it plays</a><a class="l" href="#tech">Built with</a><a class="l" href="#status">Status</a>
+  <a class="btn" href="play/">Play</a>
+</div></nav>
+<header class="hero" id="top"><div class="wrap hero-grid">
+  <div>
+    <h1>Win the auction. <em>Then win the match.</em></h1>
+    <p>A cricket game in two halves. Fight for players in a live auction, then captain the team you bought, ball by ball.</p>
+    <div class="row"><a class="btn" href="play/">Play it now</a><a class="btn plain" href="#demo">See the chapters</a></div>
+  </div>
+  <div>
+    <div class="screen"><video controls preload="metadata" playsinline poster="cover.jpg" src="videos/00-full-walkthrough.mp4"><track kind="captions" srclang="en" label="English" src="videos/00-full-walkthrough.vtt"></video></div>
+    <p class="cap" style="font-size:15px;margin:18px 0 0;max-width:none">The full walkthrough, 8 minutes with voice-over. Everything on screen is the real game.</p>
+  </div>
+</div></header>
+<section id="demo"><div class="wrap">
+  <h2>The demo, part by part</h2>
+  <p class="lead">Watch it in order, or jump to the part you want to see.</p>
+  <div class="chapters"><article class="chap"><video controls preload="none" playsinline poster="posters/01-welcome.jpg" src="videos/01-welcome.mp4"><track kind="captions" srclang="en" label="English" src="videos/01-welcome.vtt"></video><div><div class="top"><h3>Two games in one</h3><time>1:02</time></div><p>Four ways to play, naming your team, and setting up your own tournament.</p></div></article>
+<article class="chap"><video controls preload="none" playsinline poster="posters/02-auction.jpg" src="videos/02-auction.mp4"><track kind="captions" srclang="en" label="English" src="videos/02-auction.vtt"></video><div><div class="top"><h3>The auction</h3><time>1:15</time></div><p>Bidding, the hammer, what your squad needs, and tips for new players.</p></div></article>
+<article class="chap"><video controls preload="none" playsinline poster="posters/03-squad.jpg" src="videos/03-squad.mp4"><track kind="captions" srclang="en" label="English" src="videos/03-squad.vtt"></video><div><div class="top"><h3>Squad, line-up and toss</h3><time>0:48</time></div><p>Your grade, comparing teams, the bracket and the batting order.</p></div></article>
+<article class="chap"><video controls preload="none" playsinline poster="posters/04-batting.jpg" src="videos/04-batting.mp4"><track kind="captions" srclang="en" label="English" src="videos/04-batting.vtt"></video><div><div class="top"><h3>Batting</h3><time>1:23</time></div><p>Pick a shot, time the swing, and send in the right batter.</p></div></article>
+<article class="chap"><video controls preload="none" playsinline poster="posters/05-bowling.jpg" src="videos/05-bowling.mp4"><track kind="captions" srclang="en" label="English" src="videos/05-bowling.vtt"></video><div><div class="top"><h3>Bowling</h3><time>1:01</time></div><p>Four deliveries, a guessing game, and the crowd behind you.</p></div></article>
+<article class="chap"><video controls preload="none" playsinline poster="posters/06-friends.jpg" src="videos/06-friends.mp4"><track kind="captions" srclang="en" label="English" src="videos/06-friends.vtt"></video><div><div class="top"><h3>With friends, on two devices</h3><time>1:02</time></div><p>A laptop and a phone in the same live auction.</p></div></article>
+<article class="chap"><video controls preload="none" playsinline poster="posters/07-online.jpg" src="videos/07-online.mp4"><track kind="captions" srclang="en" label="English" src="videos/07-online.vtt"></video><div><div class="top"><h3>Online, with new people</h3><time>0:41</time></div><p>The search for four to six captains, and starting early.</p></div></article>
+<article class="chap"><video controls preload="none" playsinline poster="posters/08-champions.jpg" src="videos/08-champions.mp4"><track kind="captions" srclang="en" label="English" src="videos/08-champions.vtt"></video><div><div class="top"><h3>Champions</h3><time>0:31</time></div><p>Awards, best buys, flops, career and saved games.</p></div></article>
+<article class="chap"><video controls preload="none" playsinline poster="posters/09-phone.jpg" src="videos/09-phone.mp4"><track kind="captions" srclang="en" label="English" src="videos/09-phone.vtt"></video><div><div class="top"><h3>On your phone</h3><time>0:43</time></div><p>The same game, made for one hand.</p></div></article></div>
+</div></section>
+<section class="pitch" id="how"><div class="wrap">
+  <h2>How it plays</h2>
+  <div class="how">
+    <div><h3>Buy a squad with a limited purse</h3><p>Two to eight teams, fifty crore each. Rivals bid by their own needs and limits, and you must keep money for your last places.</p></div>
+    <div><h3>Pick seven and set the order</h3><p>Every player has a batting rating, a bowling rating and a temper that suits some moments better than others.</p></div>
+    <div><h3>Out-think the other captain</h3><p>Batter and bowler choose at the same moment. Each shot beats one delivery and loses to another, and good timing helps.</p></div>
+    <div><h3>Win the cup</h3><p>A quick knockout, or a full league with a table. Then awards, best buys, flops and a career that is saved.</p></div>
+  </div>
+</div></section>
+<section id="tech"><div class="wrap">
+  <h2>What it is built with</h2>
+  <p class="lead">One rules engine runs in the browser and on the server, so a game against the computer and a game online follow exactly the same rules.</p>
+  <div class="scroll"><table>
+    <tr><th>Part</th><th>What it does</th><th>Made with</th></tr>
+    <tr><td><a href="https://github.com/ubedzz49/bidbowl-web">Web and app</a></td><td>The game, the 3D stadium, saving, offline play. One code base for the website, the portal and Android.</td><td>React, TypeScript, Three.js</td></tr>
+    <tr><td><a href="https://github.com/ubedzz49/bidbowl-engine">Engine</a></td><td>All the rules: auction, purse, matches, tournaments, the computer players.</td><td>TypeScript</td></tr>
+    <tr><td><a href="https://github.com/ubedzz49/bidbowl-game-service">Game service</a></td><td>Referee for online games: clock, hidden choices, reconnecting.</td><td>Node, WebSocket, Redis</td></tr>
+    <tr><td><a href="https://github.com/ubedzz49/bidbowl-matchmaking-service">Matchmaking</a></td><td>The three-minute search for four to six players, and friend rooms.</td><td>Node, Redis</td></tr>
+    <tr><td><a href="https://github.com/ubedzz49/bidbowl-identity-service">Identity</a> and <a href="https://github.com/ubedzz49/bidbowl-stats-service">stats</a></td><td>Guest accounts, career sync, results and leaderboards.</td><td>Node, Postgres</td></tr>
+    <tr><td><a href="https://github.com/ubedzz49/bidbowl-gateway">Gateway</a></td><td>One front door with rate limits.</td><td>Go</td></tr>
+    <tr><td><a href="https://github.com/ubedzz49/bidbowl-docs">Docs</a>, <a href="https://github.com/ubedzz49/bidbowl-local-dev">local setup</a>, <a href="https://github.com/ubedzz49/bidbowl-e2e">end-to-end tests</a></td><td>High and low level design, one command to run everything, and tests that play the game like a person.</td><td>Docker, Playwright</td></tr>
+  </table></div>
+</div></section>
+<section id="status" style="border-top:1px solid var(--edge)"><div class="wrap two">
+  <div><h2>Ready today</h2><ul>
+    <li>The whole game against the computer, on this page, in any modern browser</li>
+    <li>Several people on one device, taking turns</li>
+    <li>Online and friend rooms, running on a local server</li>
+    <li>A package for game portals, an Android build, and store covers and previews</li>
+  </ul></div>
+  <div><h2>Still to come</h2><ul>
+    <li>A public server. Until then, Online and Friends in the version on this page are switched off</li>
+    <li>Submitting the game to CrazyGames</li>
+    <li>The Android app in the store</li>
+  </ul></div>
+</div></section>
+<footer><div class="wrap"><p><strong>Bid &amp; Bowl</strong>, a personal project by Sayyed Ubed Ali. Code: <a href="https://github.com/ubedzz49?tab=repositories&q=bidbowl">github.com/ubedzz49</a></p>
+<p>This is a work of fiction. The players and teams in it have no relation to any real player, team, league or board, and none of them has endorsed it.</p></div></footer>
+<script>for(const v of document.querySelectorAll('video'))v.addEventListener('play',()=>document.querySelectorAll('video').forEach(o=>o!==v&&o.pause()))</script>
+</body></html>
