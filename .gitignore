@@ -1,0 +1,7 @@
+site/
+src/raw/
+src/tmp/
+src/audio/
+*.log
+node_modules/
+.DS_Store
